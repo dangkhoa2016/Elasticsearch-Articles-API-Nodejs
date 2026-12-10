@@ -1,0 +1,24 @@
+{
+  "name": "elasticsearch-articles-api-nodejs",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "dev": "NODE_ENV=development DEBUG=elasticsearch-articles-api-nodejs* node --watch ./bin/www",
+    "start": "NODE_ENV=production node ./bin/www",
+    "test": "node --test test/*.test.cjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "description": "Authenticated content management REST API backed by SQLite and OpenSearch",
+  "author": "Đăng Khoa <i.am@dangkhoa.dev>",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "yarn@1.22.22",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dangkhoa2016/Elasticsearch-Articles-API-Nodejs.git"
+  }
+}
