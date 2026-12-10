@@ -9,6 +9,8 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@elastic/elasticsearch": "8.19.2",
+    "@opensearch-project/opensearch": "^3.10.0",
     "compression": "^1.8.2",
     "cors": "^2.8.6",
     "debug": "^4.4.3",
@@ -17,7 +19,7 @@
     "helmet": "^9.0.0",
     "sequelize": "^6.37.8"
   },
-  "description": "Authenticated content management REST API backed by SQLite and OpenSearch",
+  "description": "Authenticated content management REST API backed by SQLite and Elasticsearch or OpenSearch",
   "author": "Đăng Khoa <i.am@dangkhoa.dev>",
   "engines": {
     "node": ">=24 <25"
