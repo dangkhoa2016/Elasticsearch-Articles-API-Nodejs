@@ -17,7 +17,8 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
-    "sequelize": "^6.37.8"
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
   },
   "description": "Authenticated content management REST API backed by SQLite and Elasticsearch or OpenSearch",
   "author": "Đăng Khoa <i.am@dangkhoa.dev>",
