@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "NODE_ENV=development DEBUG=elasticsearch-articles-api-nodejs* node --watch ./bin/www",
     "start": "NODE_ENV=production node ./bin/www",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "search:import": "node src/manual/import.js"
   },
   "license": "MIT",
   "dependencies": {
