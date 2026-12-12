@@ -1,0 +1,31 @@
+const path = require('path');
+
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config({ path: path.join(process.cwd(), '.env.local') });
+}
+
+let sequelize;
+const { PORT: port = 8080, HOST: host = '127.0.0.1' } = process.env;
+
+Promise.resolve().then(async () => {
+  const app = require('../src/app').createConfiguredApp();
+  const { ElasticsearchService } = require('../src/services');
+  const db = require('../src/models');
+  sequelize = db.sequelize;
+  const { Article } = db.models;
+  await sequelize.sync();
+  await ElasticsearchService.requireWritableIndex();
+  await require('../src/services/search-sync').reconcilePending();
+  // Initial imports are explicit. An empty/mismatched index is not ready.
+  if (await ElasticsearchService.countDocuments() !== await Article.count()) {
+    throw new Error('Search document count differs from SQLite; import or reconcile before starting.');
+  }
+
+  app.listen(port, host, () => {
+    console.info('API listening.');
+  });
+}).catch(async error => {
+  console.error('Startup failed: verify SQLite, search connectivity, pending replay and index count.');
+  if (sequelize) await sequelize.close();
+  process.exitCode = 1;
+});
