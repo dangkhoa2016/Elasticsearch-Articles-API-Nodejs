@@ -1,7 +1,7 @@
 const debug = require('debug')('elasticsearch-articles-api-nodejs:Services->categories');
 const { models: { Category, ArticleCategory } } = require('../models');
 const { helper: { stringToBoolean } } = require('../libs');
-const { commitAndSync, MutationError } = require('./search-sync');
+const { commitAndSync, createUnlinked, MutationError } = require('./search-sync');
 
 class CategoryService {
   constructor() {
@@ -91,9 +91,11 @@ class CategoryService {
     }
 
     try {
-      return await Category.create(fields);
+      return await createUnlinked('categories', Category, fields);
     } catch (error) {
       debug('Error create');
+
+      if (error instanceof MutationError) throw error;
 
       if ((error.name === 'SequelizeValidationError') && error.errors) {
         const errorMessage = error.errors.map(validationError => validationError.message).join('\n');
