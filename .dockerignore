@@ -1,0 +1,34 @@
+# Allowlist source directories only. Build from a clean release checkout.
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!yarn.lock
+!LICENSE
+!bin/
+!bin/**
+!src/
+!src/**
+!datasets/
+!datasets/generate-synthetic.cjs
+!datasets/synthetic/
+!datasets/synthetic/**
+# Never put runtime data, credentials or local configuration in an image.
+**/.env
+**/.env.*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.db-*
+**/users.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.log
+**/node_modules
+src/database/
+datasets/synthetic/generated/
+datasets/synthetic/**/*.csv
+datasets/synthetic/**/*.jsonl
