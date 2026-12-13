@@ -24,4 +24,4 @@ mapping, auto-create policy, pending replay and root count before listening. No 
 stale search fallback. One writer and in-memory sessions deliberately exclude distributed guarantees.
 
 Read [search contract](article-search.md), [synchronization](search-synchronization.md), [security](security.md)
-and deployment (`deployment.md`). No direct browser access to SQLite or OpenSearch.
+and [deployment](deployment.md). No direct browser access to SQLite or OpenSearch.

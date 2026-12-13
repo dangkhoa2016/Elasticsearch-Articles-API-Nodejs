@@ -24,4 +24,4 @@ mapping, auto-create policy, replay pending và số root trước listen. Khôn
 Một writer và session RAM không bảo đảm phân tán.
 
 Xem [REST search](article-search.vi.md), [đồng bộ](search-synchronization.vi.md),
-[bảo mật](security.vi.md) và triển khai (`deployment.vi.md`). Browser không truy cập SQLite/OpenSearch trực tiếp.
+[bảo mật](security.vi.md) và [triển khai](deployment.vi.md). Browser không truy cập SQLite/OpenSearch trực tiếp.
