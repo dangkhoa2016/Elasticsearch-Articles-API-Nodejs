@@ -15,5 +15,5 @@ The synthetic generator's six source hashes and logical database rows are reprod
 Run actual OpenSearch integration separately with a dedicated disposable engine, never a shared index.
 Production HTTPS, persistent engine, least privilege and deployment checks require live verification.
 
-GitHub Actions workflow (`.github/workflows/check.yml`) runs syntax validation, lint and the native suite with coverage. Hosted CI and
+GitHub Actions [workflow](../.github/workflows/ci.yml) runs syntax validation, lint and the native suite with coverage. Hosted CI and
 production deployment are not claimed until observed on the published revision.

@@ -15,5 +15,5 @@ Sáu hash nguồn và các dòng database logic có thể tái tạo.
 Chạy integration OpenSearch thật riêng với engine dùng một lần, không dùng index chung.
 HTTPS production, engine persistent, quyền tối thiểu và deployment cần nghiệm thu live.
 
-Workflow (`.github/workflows/check.yml`) GitHub Actions kiểm tra cú pháp, lint và native suite kèm coverage.
+[Workflow](../.github/workflows/ci.yml) GitHub Actions kiểm tra cú pháp, lint và native suite kèm coverage.
 Chưa tuyên bố hosted CI hoặc production deployment cho đến khi quan sát trên revision công bố.
